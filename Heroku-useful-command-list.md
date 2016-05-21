@@ -28,9 +28,19 @@ $ brew install postgresql
 
 // login to pg
 $ heroku pg:psql
+```
 
-// Apply DDL to database
+## Update DB schema
+
+```
+// edit create.sql
+$ vim db/create.sql
+
+// Apply DDL to the database
 $ heroku pg:psql < db/create.sql
+
+// Please add test fixture after updating DDL because tables are dropped by applying create.sql
+$ heroku pg:psql < db/testData.sql
 ```
 
 ## Deploy your app
